@@ -1,6 +1,6 @@
 # An ordered coupling for the three-state walk of Lyons and White
 
-**Zhouding Liu · 27 December 2026 · AI-assisted preprint · No independent peer review**
+**Zhouding Liu · 27 December 2026 · Preprint · No independent peer review**
 
 [Manuscript](Clocks.pdf) · [LaTeX](Clocks.tex) · [Result metadata](result.json) · [Finite checks](check.py)
 
