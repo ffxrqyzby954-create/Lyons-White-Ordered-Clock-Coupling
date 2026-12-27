@@ -1,0 +1,43 @@
+{
+  "repo": "Lyons-White-Ordered-Clock-Coupling",
+  "title": "An ordered coupling for the three-state walk of Lyons and White",
+  "description": "Lyons–White Question 2.40, Ann. Probab. 51 (2023), p. 1128. A simultaneous pathwise order for the absorbing three-state walk at all clock rates. Question 2.41 in the arXiv version. AI-assisted preprint.",
+  "question": "Lyons and White, Monotonicity for continuous-time random walks. Section 2.4, published Question 2.40 (arXiv Question 2.41).",
+  "result": "For rates a,b,c on 0->1,1->0,1->2 with a,c>0, b>=0, a<=b+c, b<=c and state 2 absorbing, all positive scalar clock speeds admit a joint pathwise increasing coupling. A separate obstruction holds when b/(b+c)>1/(1+exp(-2)).",
+  "source_doi": "10.1214/22-AOP1615",
+  "source_arxiv": "2109.10386",
+  "keywords": [
+    "Lyons White Question 2.40",
+    "Question 2.41 arXiv",
+    "continuous-time Markov chain",
+    "grand coupling",
+    "absorbing state",
+    "pathwise stochastic order",
+    "non-co-adapted coupling",
+    "clock rates",
+    "renewal equation"
+  ],
+  "topics": [
+    "probability",
+    "markov-chains",
+    "coupling",
+    "random-walks",
+    "stochastic-order",
+    "renewal-theory",
+    "continuous-time",
+    "preprint"
+  ],
+  "msc2020": [
+    "60J27",
+    "60E15",
+    "60G55",
+    "60K05"
+  ],
+  "author": "Zhouding Liu",
+  "date": "2026-12-27",
+  "version": "1.0.0",
+  "status": "AI-assisted preprint. No independent peer review. No priority certification.",
+  "manuscript": "Clocks.pdf",
+  "source": "Clocks.tex",
+  "checks": "check.py"
+}

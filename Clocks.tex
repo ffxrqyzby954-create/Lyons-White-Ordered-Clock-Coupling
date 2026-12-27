@@ -1,0 +1,271 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=0.02in,includeheadfoot,headheight=12pt,headsep=7pt,footskip=15pt]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[unicode,hidelinks]{hyperref}
+\usepackage{microtype}
+\microtypesetup{protrusion=false}
+\setlength{\footskip}{11pt}
+\raggedbottom
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\de}{\mathrm d}
+\newcommand{\lo}{\underline{\gamma}}
+\newcommand{\hi}{\overline{\gamma}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\author{Zhouding Liu}
+\date{December 27, 2026}
+\hypersetup{pdfauthor={Zhouding Liu}}
+\title[Ordered paths at different clock rates]{An ordered coupling for the three-state walk of Lyons and White}
+\subjclass[2020]{Primary 60J27, 60E15. Secondary 60G55, 60K05}
+\keywords{Continuous-time Markov chain, stochastic order, pathwise coupling, absorbing state, renewal, clock rates}
+\hypersetup{pdftitle={An ordered coupling for the three-state walk of Lyons and White},
+pdfkeywords={Lyons White, Question 2.40, Question 2.41 preprint, 22-AOP1615, path domination, absorption}}
+\begin{document}
+\begin{abstract}
+Lyons and White asked whether two copies of the walk $0\to1$, $1\to0$, $1\to2$ with absorbing
+state $2$ can be coupled so that the faster one stays ahead at every time. We construct such a coupling,
+simultaneously for all positive clock rates. The construction permits unequal transition rates.
+It uses the duration and direction of a proposed excursion of the faster walk to decide whether the slower
+walk should leave zero. A single exponential density for the rejected returns makes the renewal equation
+explicit.
+\end{abstract}
+\maketitle
+
+\section{Path order}
+Fix $\lambda>0$ and $p\in[0,1]$. The chain $X$ starts at $0$, waits an exponential time of rate
+$\lambda$, and jumps to $1$. There it waits an exponential time of rate one and returns to $0$ with
+probability $p$ or moves to the absorbing state $2$ with probability $1-p$. All choices are fresh
+and independent. Write $X^{(r)}$ for a process with the law of $(X_{rt})_{t\ge0}$, using right-continuous
+paths. We compare paths pointwise with the order $0<1<2$.
+
+\begin{theorem}\label{main}
+If $0<\lambda\le1$ and $0\le p\le1/2$, all the laws $X^{(r)}$, $r>0$, admit a common coupling
+such that almost surely
+\[
+       X^{(r)}_t\le X^{(s)}_t\qquad(0<r\le s,\ t\ge0).
+\]
+The same assertion holds with left-continuous paths.
+\end{theorem}
+
+For a chain with respective rates $a,b,c$ on the three arrows $0\to1,1\to0,1\to2$, the conditions are
+$a\le b+c$ and $b\le c$, with $a,c>0$. In particular $a=b=c$ gives $\lambda=p=1/2$
+after rescaling time. This answers Question 2.40 in the published version of Lyons and White
+\cite[p.~1128]{LW}, numbered 2.41 in the arXiv version cited below. Their question concerns an
+order for the entire trajectory. One-time stochastic comparisons alone would not suffice.
+
+There is a reason to use information about a future return. If $p>0$ and the two copies retained
+their jump rates relative to a common filtration, they would be together at state $1$ with positive
+probability at small positive times. Indeed the slower copy is at $1$ with probability of order $t$,
+while the faster one is at $2$ with probability $O(t^2)$. At $(1,1)$ the instantaneous rate of a downward
+jump of the faster copy exceeds that of the slower one, which contradicts order. In our construction
+each chain has the required law in its own filtration.
+
+\section{Selecting a departure}
+We may assume $p>0$, since for $p=0$ the same increasing path can be run at every speed.
+First couple rates $1$ and $r=1+\epsilon$ for
+\begin{equation}\label{small}
+             0<\epsilon\le\min\{1/10,p/4\}.
+\end{equation}
+At a departure from zero call the time spent at one the duration, and call the next jump a return
+or an absorption. Consider the faster chain alone. Its density of a return of duration $u>0$,
+conditional on departure, is $pr e^{-ru}$. Its absorption density is $(1-p)r e^{-ru}$.
+
+For $t\ge0$ set
+\[
+ B=2+\epsilon\lambda,\qquad
+ w(t)=\epsilon\frac{2-\lambda+r\lambda e^{-Bt}}{B},
+ \qquad \eta(t)=1+w(t).
+\]
+Then $\epsilon/(1+r)\le w(t)\le\epsilon$, and
+\begin{equation}\label{renew}
+       w(t)=\epsilon-r\lambda\int_0^t e^{-(2-\lambda)(t-z)}w(z)\,\de z .
+\end{equation}
+The identity follows by substitution, or from $w'=(2-\lambda)\epsilon-Bw$, $w(0)=\epsilon$.
+
+At a proposed fast departure at time $t$, always accept an absorption. For returns, reject the
+subdensity
+\begin{equation}\label{reject}
+             \frac{2w(t)}{\eta(t)}e^{-2u}\,\de u.
+\end{equation}
+This means thinning by the ratio of this density to the full return density, using independent uniforms.
+After a rejection the fast chain makes its actual excursion while the slow chain stays at zero.
+Repeat on the next departure, with time still measured from the beginning of this trial.
+Stop the selection at the first acceptance. The test uses the sampled duration and exit direction.
+
+\begin{lemma}\label{density}
+For each $t$ and $u\ge0$, writing $w=w(t)$ and $\eta=\eta(t)$, we have
+\[
+       0\le A_t(u):=p\eta r e^{-ru}-2we^{-2u}\le p e^{-u}.
+\]
+In particular the rejection rule is feasible.
+\end{lemma}
+\begin{proof}
+The lower bound follows from $2w\le p/2$ and $r<2$. For the upper bound it suffices that
+\[
+       r+k(1-u)\le (2/p)e^{-u},\qquad k=\epsilon/w.
+\]
+Indeed $e^{-\epsilon u}\le(1+\epsilon u)^{-1}$ and
+$\eta r-1-\epsilon u=w[r+k(1-u)]$. To check the sufficient inequality, maximize
+$e^u[r+k(1-u)]$ for $u\ge0$. Its maximum is $k e^{r/k}$, with $1\le k\le 1+r\le 21/10$.
+The function of $k$ decreases up to $k=r$ and increases thereafter. At the two endpoints of
+$[1,21/10]$ it is bounded by $\max\{e^{11/10},(21/10)e^{11/21}\}<4\le2/p$.
+\end{proof}
+
+\begin{lemma}\label{accept}
+The first accepted departure time $T$ has density $\lambda e^{-\lambda t}$. Given $T=t$ the fast
+return and absorption subdensities of the duration are respectively
+\[
+              A_t(u),\qquad (1-p)\eta(t)r e^{-ru}.
+\]
+\end{lemma}
+\begin{proof}
+Let $z(t)$ be the probability that no departure has yet been accepted and the fast chain is at zero.
+At the start of each zero holding interval the next holding time is fresh, so the density of proposals
+still under consideration at $t$ is $r\lambda z(t)$. This follows by summing the exponential
+holding densities over all possible entries to zero. The probability of acceptance on proposal is
+$1/\eta(t)$. A rejected excursion has duration of rate two by \eqref{reject}.
+
+At time $t$ either an acceptance has already occurred, a rejected excursion is in progress,
+or the chain is still waiting at zero. Thus
+\begin{equation}\label{volterra}
+ z(t)=1-\int_0^t\frac{r\lambda z(y)}{\eta(y)}\,\de y
+       -\int_0^t \frac{r\lambda z(y)w(y)}{\eta(y)}e^{-2(t-y)}\,\de y .
+\end{equation}
+In the second integral the unfinished rejected excursion is unique. All sums of probabilities here
+are nonnegative, so integration over proposal times is justified by Tonelli's theorem.
+Bounded solutions are unique by Gronwall's inequality applied to the difference.
+Substitution of $z(t)=e^{-\lambda t}\eta(t)/r$ into \eqref{volterra} reduces it to \eqref{renew}.
+Consequently the density of $T$ is $r\lambda z(t)/\eta(t)=\lambda e^{-\lambda t}$.
+Dividing the two accepted subdensities by the acceptance probability yields the stated formulas.
+\end{proof}
+
+\section{Matching durations}
+Keep the slow chain at zero until $T$ and let it jump to one together with the accepted departure.
+Conditional on $T=t$, match every accepted fast return to a slow return at exactly the same time.
+Lemma~\ref{density} ensures that this takes no more than the available slow return density.
+When the fast departure ends in absorption the remaining slow densities must therefore be
+\[
+             p e^{-u}-A_t(u)\quad\text{for return},\qquad
+             (1-p)e^{-u}\quad\text{for absorption}.
+\]
+Their total mass is $(1-p)\eta$, the mass of the accepted fast absorptions.
+
+\begin{lemma}\label{duration}
+These remaining slow durations can be coupled to the fast absorption durations so that the slow
+duration is at least as long as the fast one.
+\end{lemma}
+\begin{proof}
+The remaining slow mass above $u$ is $e^{-u}-p\eta e^{-ru}+we^{-2u}$.
+Subtracting the fast absorption mass above $u$ gives
+\[
+ e^{-u}-\eta e^{-ru}+we^{-2u}
+ =e^{-ru}\left(e^{\epsilon u}+w e^{-(2-r)u}-(1+w)\right)\ge0 .
+\]
+The expression in parentheses is convex, vanishes at zero and has derivative
+$\epsilon-w(2-r)\ge0$ there. Normalize by the common mass and use the same uniform quantile
+for the two durations. Given the slow duration, sample its exit direction using the proportions
+of the two remaining densities. These choices are measurable in $t$, for instance by defining
+the quantiles through rational thresholds.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For the pair of rates in \eqref{small}, the fast chain has its original law throughout selection.
+The slow first holding time is exponential of rate $\lambda$ by Lemma~\ref{accept}.
+Given this time the two parts of the matching add up to $p e^{-u}$ and $(1-p)e^{-u}$,
+so the slow duration and direction have their prescribed joint law independently of that holding time.
+
+After a simultaneous return start a fresh trial with the trial clock reset to zero.
+On a fast absorption the slow copy cannot have left one earlier, by Lemma~\ref{duration};
+complete its evolution with fresh randomness if it returns. Order holds up to and after either
+kind of exit. Every trial accepts almost surely, and the chance of a simultaneous return is at most
+$p\le1/2$. Thus only finitely many joint trials are needed almost surely. This proves the pairwise
+assertion at nearby rates. Rescale and insert finitely many intermediate rates to cover any ratio.
+Successive pair couplings glue by conditional distributions on the standard Borel path space.
+
+\smallskip
+\noindent\emph{A common family of paths.}
+Let $N$ denote the total number of jumps, with mean $2/(1-p)$ at any rate.
+In the coupling at ratio $1+\epsilon$, let $R$ count all rejected excursions.
+A matched return contributes equally to both jump counts. At the final acceptance the fast copy
+uses two jumps and the slow one uses at least two. Thus $N_{\rm fast}\le N_{\rm slow}+2R$.
+At each proposal the conditional rejection probability is $w/\eta\le \epsilon/(1+\epsilon)$
+given its time and earlier proposals, so the expected number of rejections in a trial is at most
+$\epsilon$. The mean number of trials is at most two. In particular
+$\E[(N_{\rm fast}-N_{\rm slow})_+]\le4\epsilon$.
+
+Enumerate the positive rationals. On each finite initial segment couple in increasing rate order by
+gluing, refining adjacent ratios to meet \eqref{small}. On a compact rate interval $[l,h]\subset(0,\infty)$
+the expected maximum jump count among the coupled indices in that interval, if nonempty, is bounded by
+\[
+       \frac{2}{1-p}+8\log(h/l).
+\]
+Indeed one can sum the positive increments from the smallest such rate to the largest,
+using $\epsilon\le2\log(1+\epsilon)$ at each step. Extend each finite coupling by independent
+copies at the other rational indices. View paths at nonnegative rational times. The resulting joint laws
+have a weakly convergent subsequence on the compact metrizable product of finite state spaces.
+The marginals persist and every coordinatewise order constraint is closed. The jump bound passes to
+the limit, first for a fixed finite set of rates and counts of changes along finite rational time grids,
+then by monotone convergence along nested grids and increasing finite rate sets.
+Thus on each $[1/k,k]$ with $k\in\N$, $k\ge2$, the rational array $Y$ has an almost surely
+finite common bound on the number of changes along every finite time grid.
+
+On the event of simultaneous order put
+\[
+ Z_r(t)=\inf_{s\in\mathbb Q,\,s>r} Y_s(t)\quad(t\in\mathbb Q_{\ge0}),\qquad
+ X^{(r)}_t=\lim_{\substack{u\downarrow t\\u\in\mathbb Q,\,u>t}} Z_r(u).
+\]
+The bound on changes passes to every $Z_r$ on finite grids by taking rational rates decreasing to $r$.
+Thus right and left limits along rational times exist simultaneously for all the paths, and the
+right-limit paths are right-continuous with left limits. Rational rates on either side ensure the
+common initial value and eventual absorption. Order holds simultaneously for every time and rate. For each fixed real $r>0$, the finite-dimensional
+laws of $Z_r$ are the desired rational-time laws, by continuity of the finite-state transition matrices
+in the rate and monotone convergence of the coordinates as $s\downarrow r$.
+Right limits hence recover a version of the required chain almost surely for each $r$.
+For left-continuous paths use the left limits at positive times and value zero at time zero.
+\end{proof}
+
+\section{A restriction on extensions}
+Large return probabilities can obstruct even a two-rate coupling. This gives a direct way to distinguish
+the transient three-state problem from path order for arbitrary absorbing birth and death chains.
+\begin{proposition}
+For any $\lambda>0$, if $p>1/(1+e^{-2})$, some pair of clock rates admits no ordered coupling.
+\end{proposition}
+\begin{proof}
+Consider the increasing event of staying at or above one throughout $[\delta,\delta+2]$.
+For fixed rate $r$, the probability of being at one at time $\delta$ is
+$\lambda r\delta+O_r(\delta^2)$ and absorption by $\delta$ has probability $O_r(\delta^2)$.
+Starting at one, the event fails precisely if the next exit occurs within two time units and is a return.
+Thus the event probability is
+\[
+ \lambda\delta\,r(1-p+p e^{-2r})+O_r(\delta^2).
+\]
+The derivative of $r(1-p+p e^{-2r})$ at one is $1-p-p e^{-2}<0$.
+Choose a fixed $r>1$ close enough to one and then $\delta$ sufficiently small.
+The faster chain has strictly smaller event probability.
+\end{proof}
+The sufficient and necessary ranges here leave a gap. The argument does not settle the separate
+question of distance order on transient Cayley graphs \cite[Question 2.39]{LW}.
+
+\medskip
+\noindent\textit{Research note.} This AI-assisted preprint has not undergone independent peer review.
+\begin{thebibliography}{9}
+\bibitem{LW} R. Lyons and G. White, \emph{Monotonicity for continuous-time random walks},
+Ann. Probab. \textbf{51} (2023), 1112--1138.
+\href{https://doi.org/10.1214/22-AOP1615}{doi:10.1214/22-AOP1615}.
+\href{https://rdlyons.pages.iu.edu/pdf/major-pub.pdf}{Published text}.
+\href{https://arxiv.org/abs/2109.10386}{arXiv:2109.10386}.
+\end{thebibliography}
+\end{document}

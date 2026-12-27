@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: Please cite the manuscript and its version. This is an AI-assisted research preprint,
+  without independent peer review.
+title: An ordered coupling for the three-state walk of Lyons and White
+type: generic
+authors:
+- family-names: Liu
+  given-names: Zhouding
+version: 1.0.0
+date-released: '2026-12-27'
+repository-code: https://github.com/ffxrqyzby954-create/Lyons-White-Ordered-Clock-Coupling
+keywords:
+- Lyons White Question 2.40
+- Question 2.41 arXiv
+- continuous-time Markov chain
+- grand coupling
+- absorbing state
+- pathwise stochastic order
+- non-co-adapted coupling
+- clock rates
+- renewal equation
+abstract: For rates a,b,c on 0->1,1->0,1->2 with a,c>0, b>=0, a<=b+c, b<=c and state 2 absorbing,
+  all positive scalar clock speeds admit a joint pathwise increasing coupling. A separate obstruction
+  holds when b/(b+c)>1/(1+exp(-2)).
